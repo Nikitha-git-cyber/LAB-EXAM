@@ -1,29 +1,23 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import Home from './Pages/Home';
-import Courses from './Pages/Courses';
-import Contact from './Pages/Contact';
+import { Routes, Route } from 'react-router-dom'
+import Navigation from './components/Navigation'
+import Home from './pages/Home'
+import Courses from './Pages/Courses'
+import Contact from './pages/Contact'
+import './App.css'
 
 function App() {
   return (
-    <Router>
-      <div>
-        {/* Navigation Links */}
-        <nav style={{ padding: '10px', background: '#eee' }}>
-          <Link to="/" style={{ margin: '0 10px' }}>Home</Link>
-          <Link to="/courses" style={{ margin: '0 10px' }}>Courses</Link>
-          <Link to="/contact" style={{ margin: '0 10px' }}>Contact</Link>
-        </nav>
-
-        {/* Route Definitions */}
+    <div className="App">
+      <Navigation />
+      <main className="main-content">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>
-      </div>
-    </Router>
-  );
+      </main>
+    </div>
+  )
 }
 
-export default App;
+export default App
